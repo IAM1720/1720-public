@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IAM Local 1720 | 12-Hour Adjusted Rate Calculator</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<style>
+:root{
+  --calculator-accent:#c7222a;
+  --calculator-blue:#1f5ea8;
+}
+
+body{min-height:100vh}
+.calculator-hero{
+  padding:38px clamp(18px,5vw,72px) 42px;
+  background:linear-gradient(135deg,var(--navy),#153b68 60%,var(--red));
+  text-align:center;
+  color:#fff;
+}
+.calculator-hero img{
+  width:min(72vw,520px);
+  max-width:520px;
+  height:auto;
+  display:block;
+  margin:0 auto 14px;
+}
+.calculator-hero h1{
+  margin:0;
+  font-size:clamp(1.8rem,5vw,3.2rem);
+  line-height:1.08;
+}
+.calculator-hero p{
+  margin:10px auto 0;
+  color:#dce8f8;
+  max-width:650px;
+}
+
+.wrap{
+  max-width:860px;
+  margin:-18px auto 0;
+  padding:0 clamp(16px,4vw,36px) 34px;
+  position:relative;
+  z-index:1;
+}
+.card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.card-main{padding:clamp(18px,4vw,34px)}
+.section-title{
+  margin:0 0 14px;
+  color:var(--text);
+  font-size:1.15rem;
+}
+.diffs{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  margin-bottom:26px;
+}
+.section{
+  border-top:1px solid var(--border);
+  padding-top:24px;
+  margin-top:24px;
+}
+label{
+  display:block;
+  margin-bottom:7px;
+  font-weight:800;
+  color:var(--text);
+  font-size:.9rem;
+}
+.money{position:relative}
+.money span{
+  position:absolute;
+  left:14px;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:1;
+  color:var(--muted);
+  font-weight:800;
+  pointer-events:none;
+}
+input{
+  width:100%;
+  height:48px;
+  padding:10px 12px 10px 30px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:var(--bg);
+  color:var(--text);
+  font:800 17px system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+}
+input:focus{
+  outline:2px solid var(--blue);
+  outline-offset:1px;
+  border-color:var(--blue);
+}
+.row{
+  display:grid;
+  grid-template-columns:38px 1fr 38px 1fr;
+  gap:12px;
+  align-items:end;
+  margin-bottom:12px;
+}
+.num{
+  align-self:center;
+  height:48px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:var(--bg);
+  color:var(--blue);
+  font-weight:900;
+}
+.arrow{
+  align-self:center;
+  text-align:center;
+  color:var(--muted);
+  font-size:22px;
+}
+input.result{
+  background:rgba(31,94,168,.12);
+  border-color:rgba(31,94,168,.55);
+  color:#dce8f8;
+  padding-left:42px;
+  font-variant-numeric:tabular-nums;
+}
+.pilot{
+  margin-top:26px;
+  padding:20px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:rgba(11,31,58,.38);
+}
+.pilot .section-title{margin-bottom:4px}
+.pilot-note{
+  margin:0 0 14px;
+  color:var(--muted);
+  font-size:.85rem;
+}
+button{
+  width:100%;
+  margin-top:16px;
+  padding:14px 18px;
+  border:0;
+  border-radius:999px;
+  background:var(--red);
+  color:#fff;
+  font:800 16px system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  cursor:pointer;
+  box-shadow:0 10px 20px rgba(0,0,0,.18);
+}
+button:hover{background:#a71920}
+button:focus-visible{
+  outline:3px solid rgba(31,94,168,.75);
+  outline-offset:3px;
+}
+.note{
+  margin:14px 0 0;
+  color:var(--muted);
+  font-size:.82rem;
+  text-align:center;
+}
+.error{
+  min-height:20px;
+  margin-top:10px;
+  color:#ff9da1;
+  font-size:.85rem;
+  font-weight:800;
+  text-align:center;
+}
+.calculator-footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:.82rem;
+  margin:18px 0 0;
+}
+
+@media(max-width:560px){
+  .calculator-hero{padding:28px 16px 34px}
+  .wrap{padding:0 12px 24px}
+  .card-main{padding:18px}
+  .diffs{grid-template-columns:1fr}
+  .row{grid-template-columns:30px 1fr}
+  .arrow{display:none}
+  .result-wrap{grid-column:2}
+  .pilot{padding:14px}
+}
+</style>
+</head>
+<body>
+<header class="calculator-hero">
+  <img src="assets/images/local1720-logo.png" alt="IAM Local 1720 Logo">
+  <h1>12-Hour Adjusted Rate Calculator</h1>
+  <p>Calculate regular and Pilot Plant adjusted wage rates.</p>
+</header>
+
+<div class="wrap">
+  <div class="card">
+    <main class="card-main">
+      <p class="section-title">Shift Differentials</p>
+      <div class="diffs">
+        <div><label for="aft">Afternoon differential</label><div class="money"><span>$</span><input id="aft" inputmode="decimal" value="0.65"></div></div>
+        <div><label for="mid">Midnight differential</label><div class="money"><span>$</span><input id="mid" inputmode="decimal" value="0.75"></div></div>
+      </div>
+
+      <section class="section" aria-labelledby="regular-heading">
+        <h2 class="section-title" id="regular-heading">Regular 12-Hour Adjusted Rate</h2>
+        <div id="regularRows"></div>
+      </section>
+
+      <section class="pilot" aria-labelledby="pilot-heading">
+        <h2 class="section-title" id="pilot-heading">Pilot Plant</h2>
+        <p class="pilot-note">Uses the Pilot Plant schedule calculation.</p>
+        <div class="row">
+          <div class="num">1</div>
+          <div><label for="pilotBase">Base rate</label><div class="money"><span>$</span><input id="pilotBase" inputmode="decimal"></div></div>
+          <div class="arrow">→</div>
+          <div class="result-wrap"><label for="pilotOut">12-hour rate</label><div class="money"><span>$</span><input class="result" id="pilotOut" readonly tabindex="-1"></div></div>
+        </div>
+      </section>
+
+      <button type="button" id="calc">Calculate Adjusted Rates</button>
+      <div class="error" id="error" role="status" aria-live="polite"></div>
+      <p class="note">All results are rounded to the nearest cent.</p>
+    </main>
+  </div>
+  <footer class="calculator-footer">IAM Local 1720</footer>
+</div>
+<script>
+const rows=document.getElementById('regularRows');
+for(let i=1;i<=4;i++){
+  const row=document.createElement('div');row.className='row';
+  row.innerHTML=`<div class="num">${i}</div><div><label for="base${i}">Base rate</label><div class="money"><span>$</span><input id="base${i}" inputmode="decimal"></div></div><div class="arrow">→</div><div class="result-wrap"><label for="out${i}">12-hour rate</label><div class="money"><span>$</span><input class="result" id="out${i}" readonly tabindex="-1"></div></div>`;
+  rows.appendChild(row);
+}
+function readNumber(id){const raw=document.getElementById(id).value.trim();if(raw==='')return null;const value=Number(raw.replace(/[$,]/g,''));return Number.isFinite(value)?value:NaN}
+function regularRate(base,aft,mid){return(2236*base+741.65*aft+773.175*mid)/2288}
+function pilotRate(base,aft,mid){
+  const annual8=2119*base+(2119/3)*aft+(2119/3)*mid;
+  return(annual8-39*base-23.4*mid)/(6448/3);
+}
+function money(value){return value.toFixed(2)}
+function calculate(){
+  const aft=readNumber('aft'),mid=readNumber('mid'),error=document.getElementById('error');error.textContent='';
+  if(aft===null||mid===null||!Number.isFinite(aft)||!Number.isFinite(mid)||aft<0||mid<0){error.textContent='Enter valid non-negative shift differentials.';return}
+  let any=false,invalid=false;
+  for(let i=1;i<=4;i++){
+    const base=readNumber('base'+i),out=document.getElementById('out'+i);
+    if(base===null){out.value='';continue}
+    if(!Number.isFinite(base)||base<0){out.value='';invalid=true;continue}
+    out.value=money(regularRate(base,aft,mid));any=true;
+  }
+  const pilotBase=readNumber('pilotBase'),pilotOut=document.getElementById('pilotOut');
+  if(pilotBase===null){pilotOut.value=''}else if(!Number.isFinite(pilotBase)||pilotBase<0){pilotOut.value='';invalid=true}else{pilotOut.value=money(pilotRate(pilotBase,aft,mid));any=true}
+  if(invalid)error.textContent='Enter valid non-negative base rates.';else if(!any)error.textContent='Enter at least one base rate.';
+}
+document.getElementById('calc').addEventListener('click',calculate);
+document.querySelectorAll('input:not([readonly])').forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter')calculate()}));
+</script>
+</body>
+</html>
